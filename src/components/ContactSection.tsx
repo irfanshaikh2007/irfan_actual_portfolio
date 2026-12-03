@@ -4,6 +4,8 @@ import PageHeading from './PageHeading';
 export default function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', service: 'web', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
 
   const email = 'izukimidoriya1357@gmail.com';
@@ -14,10 +16,46 @@ export default function ContactSection() {
     setTimeout(() => setCopied(false), 2200);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setSubmitted(true);
+    if (!formData.name || !formData.email || !formData.message || sending) return;
+
+    setSending(true);
+    setError('');
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          _replyto: formData.email,
+          service: formData.service,
+          message: formData.message,
+          _subject: `New Portfolio Inquiry from ${formData.name}`,
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Failed to send message.');
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? `${err.message} You can also email me directly at ${email}.`
+          : `Could not send message. Please email me directly at ${email}.`
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -175,8 +213,14 @@ export default function ContactSection() {
                 />
               </div>
 
-              <button type="submit" className="project-cta form-submit-btn">
-                <span>Send message</span>
+              {error && (
+                <p className="body-copy" role="alert" style={{ color: '#ff7b7b', margin: 0 }}>
+                  {error}
+                </p>
+              )}
+
+              <button type="submit" className="project-cta form-submit-btn" disabled={sending}>
+                <span>{sending ? 'Sending...' : 'Send message'}</span>
                 <span className="cta-arrow" aria-hidden="true">↗</span>
               </button>
             </form>
