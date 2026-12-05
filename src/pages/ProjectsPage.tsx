@@ -68,13 +68,13 @@ const showcaseProjects: ProjectItem[] = [
   },
   {
     number: '06',
-    title: 'Client Traveling Website — Halal Travels Club',
+    title: 'Football Portal — Inter College Championship',
     category: 'client',
-    tags: ['Figma', 'Travel Platform', 'Tour Packages', 'Client Project'],
-    description: 'Client traveling website for Halal Travels Club featuring destination discovery, curated tour packages, booking conditions, and Muslim-friendly travel experiences.',
-    linkText: 'Explore case study',
-    href: '#contact',
-    image: '/projects/traveling-website-client.jpg',
+    tags: ['React', 'Live Match Desk', 'Fixtures & Standings', 'Admin Portal'],
+    description: 'Inter-college football tournament portal featuring live match updates, fixtures, team rosters, player stats, standings, top scorers, and admin management.',
+    linkText: 'Visit live site',
+    href: 'https://football.alliancecompanies.in',
+    image: '/projects/football-portal.jpg',
   },
   {
     number: '07',
@@ -165,6 +165,16 @@ const showcaseProjects: ProjectItem[] = [
     linkText: 'View Figma design',
     href: 'https://www.figma.com/design/PZbutuWDQhDdNY7cUojkyl/Nike-Snapdeal-Animation-Ola-Others?node-id=0-1&t=m0Nli3wICIys69qi-1',
     image: '/projects/clinic-website-design.jpg',
+  },
+  {
+    number: '16',
+    title: 'Client Traveling Website — Halal Travels Club',
+    category: 'design',
+    tags: ['Figma', 'UI/UX Design', 'Travel Platform', 'Tour Packages'],
+    description: 'Client traveling website design for Halal Travels Club featuring destination discovery, curated tour packages, booking conditions, and Muslim-friendly travel experiences.',
+    linkText: 'View Figma design',
+    href: 'https://www.figma.com/design/PZbutuWDQhDdNY7cUojkyl/Nike-Snapdeal-Animation-Ola-Others?node-id=0-1&t=m0Nli3wICIys69qi-1',
+    image: '/projects/traveling-website-client.jpg',
   },
 ];
 
