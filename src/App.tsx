@@ -7,6 +7,7 @@ import AboutPage from './pages/AboutPage';
 import CertificatesPage from './pages/CertificatesPage';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import MotionEffects from './components/MotionEffects';
 
 export default function App() {
   useEffect(() => {
@@ -29,6 +30,7 @@ export default function App() {
 
   return (
     <div className="portfolio-page" id="top">
+      <MotionEffects />
       <Navbar />
       <main className="relative z-[2]">
         <Hero />
